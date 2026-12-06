@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 import { ActionType } from "../src/actionType.js";
 
 test("action metadata exposes every supported operation", () => {
-  const metadata = yaml.load(fs.readFileSync("action.yml", "utf8"));
+  const metadata = loadYaml(fs.readFileSync("action.yml", "utf8"));
   const description = metadata.inputs.action.description;
 
   for (const action of Object.values(ActionType)) {
@@ -14,7 +14,7 @@ test("action metadata exposes every supported operation", () => {
 });
 
 test("action metadata targets the committed Node 24 bundle", () => {
-  const metadata = yaml.load(fs.readFileSync("action.yml", "utf8"));
+  const metadata = loadYaml(fs.readFileSync("action.yml", "utf8"));
 
   assert.equal(metadata.runs.using, "node24");
   assert.equal(metadata.runs.main, "dist/index.js");
