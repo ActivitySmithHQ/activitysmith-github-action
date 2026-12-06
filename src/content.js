@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { flatten } from "flat";
-import yaml from "js-yaml";
+import { JSON_SCHEMA, load as loadYaml } from "js-yaml";
 import ActivitySmithError from "./errors.js";
 import { ActionType } from "./actionType.js";
 
@@ -62,8 +62,8 @@ export default class Content {
     }
     try {
       const content = /** @type {Content} */ (
-        yaml.load(config.inputs.payload, {
-          schema: yaml.JSON_SCHEMA,
+        loadYaml(config.inputs.payload, {
+          schema: JSON_SCHEMA,
         })
       );
 
@@ -103,8 +103,8 @@ export default class Content {
     try {
       const input = fs.readFileSync(path.resolve(config.inputs.payloadFilePath), "utf-8");
       if (config.inputs.payloadFilePath.endsWith("yaml") || config.inputs.payloadFilePath.endsWith("yml")) {
-        const load = yaml.load(input, {
-          schema: yaml.JSON_SCHEMA,
+        const load = loadYaml(input, {
+          schema: JSON_SCHEMA,
         });
         return /** @type {Content} */ (load);
       }
